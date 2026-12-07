@@ -80,6 +80,7 @@ func NewHTTPClient(tlsConfig *tls.Config) *http.Client {
 			}).Dial,
 			TLSClientConfig:       tlsConfig,
 			TLSHandshakeTimeout:   10 * time.Second,
+			IdleConnTimeout:       90 * time.Second,
 			ExpectContinueTimeout: 1 * time.Second,
 			DisableCompression:    true,
 		},
