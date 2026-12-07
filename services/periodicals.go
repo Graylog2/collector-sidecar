@@ -50,6 +50,9 @@ func StartPeriodicals(context *context.Ctx) {
 			}
 			// Re-create HTTP connection every X loops: https://github.com/Graylog2/collector-sidecar/issues/479
 			if iteration%reCreateHttpConnEvery == 0 {
+				if httpClient != nil {
+					httpClient.CloseIdleConnections()
+				}
 				httpClient = rest.NewHTTPClient(api.GetTlsConfig(context))
 			}
 			iteration++
